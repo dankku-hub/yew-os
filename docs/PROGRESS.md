@@ -1,14 +1,14 @@
 # Progress
 
 ## Current status
-Milestone 0 (repository foundation) is in progress.
+Milestone 0 (repository foundation) is complete.
 
 ## Completed
-- Confirmed `dankku-hub/yew-os` is public, empty, and has no commits or files.
-- Recorded latest brief as source of truth, including Store, Orders, and Inventory in MVP.
-- Drafted modular-monolith architecture and logical database relationships.
-- Identified unresolved payment, shipping, inventory-channel, and permission decisions.
-- Added project README and initial planning documents.
+- Confirmed `dankku-hub/yew-os` is public, empty, and had no commits or files before this work.
+- Recorded the latest brief as the source of truth, including Store, Orders, and Inventory in MVP.
+- Documented the modular-monolith architecture and proposed logical database relationships.
+- Recorded unresolved payment, shipping, inventory-channel, and permission decisions.
+- Added the project README and planning documents.
 
 ## Not started
 - Application scaffold and dependency lockfile.
@@ -17,7 +17,8 @@ Milestone 0 (repository foundation) is in progress.
 
 ## Checks
 - Repository metadata and empty contents verified through GitHub.
-- No application tests apply yet; this milestone contains documentation only.
+- Root and documentation files verified after creation.
+- No application tests apply; this milestone contains documentation only.
 
 ## Next
-Review the scope and architecture documents, then begin Milestone 1 (application scaffold) in a separate, small change.
+Begin Milestone 1 (application scaffold) as a separate change, after confirming no further changes to the documented product decisions are needed.
