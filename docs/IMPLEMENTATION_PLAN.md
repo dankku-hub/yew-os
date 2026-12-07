@@ -8,13 +8,13 @@ Work in reviewable milestones. Each milestone should update this document and `P
 - Establish README and progress tracking.
 - **Exit**: documented scope and boundaries reviewed.
 
-## Milestone 1 — Application scaffold
-- Create Next.js App Router + TypeScript project and pin compatible dependencies.
-- Configure Tailwind CSS, shadcn/ui foundation, lint/typecheck/build scripts, environment example, and safe ignore rules.
-- Add public/admin route shells and Supabase client/server boundaries without exposing credentials.
-- **Exit**: install, lint, typecheck, and production build pass; no secrets or real service keys committed.
+## Milestone 1 — Application scaffold and interactive prototype (complete)
+- Create Next.js App Router + TypeScript project and lock compatible dependencies.
+- Establish Tailwind/shadcn project foundation and the minimal prototype's CSS token system.
+- Add working Admin and Store demo flows backed by typed sample data and browser `localStorage`.
+- **Exit**: lint, typecheck, Webpack production build, and 6 Playwright tests pass; no secrets or real service keys committed.
 
-## Milestone 2 — Database and identity
+## Milestone 2 — Database and identity (not started)
 - Create initial migrations for profiles, projects, memberships, tasks, assignees, shows and policies.
 - Configure Auth session handling, protected Admin routing, and RLS.
 - **Exit**: role and cross-project access cases verified against database policies.

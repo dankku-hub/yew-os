@@ -1,7 +1,7 @@
 # Progress
 
 ## Current status
-Milestone 0 (repository foundation) is complete.
+Milestone 1 (local interactive UI prototype) is complete on `feat/interactive-ui-prototype`.
 
 ## Completed
 - Confirmed `dankku-hub/yew-os` is public, empty, and had no commits or files before this work.
@@ -9,16 +9,25 @@ Milestone 0 (repository foundation) is complete.
 - Documented the modular-monolith architecture and proposed logical database relationships.
 - Recorded unresolved payment, shipping, inventory-channel, and permission decisions.
 - Added the project README and planning documents.
+- Added a Next.js App Router + TypeScript application scaffold with a minimal monochrome responsive UI.
+- Added clickable Admin Dashboard, Projects, Tasks (list/board), Shows, Merch, Orders, Inventory, and Settings views.
+- Added Store catalog/product detail, cart, gated checkout validation, and demo order lookup.
+- Added typed demo entities, sample records, browser `localStorage` persistence, and reset-to-seed behavior.
+- Added Playwright coverage for navigation, project CRUD persistence, task status, cart/checkout guard, stock validation/history, and mobile navigation.
+- Confirmed no Supabase, payment provider, external API, production deployment, or paid service is configured.
 
 ## Not started
-- Application scaffold and dependency lockfile.
 - Supabase project, migrations, Auth, RLS.
-- Admin/Store functionality and tests.
+- Production-backed Admin/Store operations and authorization tests.
 
 ## Checks
 - Repository metadata and empty contents verified through GitHub.
 - Root and documentation files verified after creation.
-- No application tests apply; this milestone contains documentation only.
+- ESLint passed.
+- TypeScript typecheck passed.
+- Next.js production build passed with the Webpack fallback.
+- Playwright end-to-end suite passed: 6 tests.
+- This environment cannot load signed native Next.js SWC binaries; Next.js uses its WASM fallback. Tailwind's native Lightning CSS PostCSS pipeline also could not load, so the prototype uses its own small global CSS token/system while keeping Tailwind/shadcn foundations available for the next build environment.
 
 ## Next
-Begin Milestone 1 (application scaffold) as a separate change, after confirming no further changes to the documented product decisions are needed.
+Review the prototype flows and layout. Then begin Milestone 2 (Supabase migrations, Auth, and RLS) only after the owner approves connecting an actual Supabase project; payment and shipping decisions remain open.

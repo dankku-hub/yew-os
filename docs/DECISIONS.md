@@ -9,6 +9,9 @@ Record important product and technical choices here. “Proposed” is not final
 - **Team size**: start with 4–6 internal users.
 - **Storage**: Dropbox remains primary for large originals; app may store Dropbox links and lightweight assets.
 - **Safety**: no production deployment or paid service activation without explicit owner approval.
+- **Prototype boundary**: Milestone 1 uses sample data persisted in browser `localStorage`; checkout validates fields but does not create an order or collect payment.
+- **Prototype UI**: English, responsive, grayscale, minimal system-font interface; Admin navigation is sidebar on desktop and bottom navigation on mobile.
+- **Demo reset**: Admin Settings restores seeded records and clears demo cart state.
 
 ## Technical recommendations (pending implementation)
 - Next.js App Router + TypeScript.
@@ -16,6 +19,7 @@ Record important product and technical choices here. “Proposed” is not final
 - Server-side validation and authorization for all mutations.
 - Transactional inventory and checkout; immutable order-item snapshots.
 - English UI, Asia/Bangkok operations timezone, THB for band expenses.
+- The prototype currently styles its minimal UI with a small global CSS token layer. Tailwind and shadcn foundations are installed for subsequent UI work; applying the Tailwind v4 PostCSS pipeline is deferred because this macOS environment rejects its native Lightning CSS binary.
 
 ## Open product decisions
 1. Store domain and public route arrangement.

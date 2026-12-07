@@ -17,7 +17,25 @@ Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL, A
 
 ## Project status
 
-The repository is at the architecture and planning foundation. No application code, database migrations, or production configuration exists yet. See [Progress](docs/PROGRESS.md) and [Implementation Plan](docs/IMPLEMENTATION_PLAN.md).
+Milestone 1 provides a clickable local UI prototype for YEW Admin and YEW Store. Prototype edits live in browser `localStorage`; there is no backend, authentication, real checkout, payment, or external service connection yet. See [Progress](docs/PROGRESS.md) and [Implementation Plan](docs/IMPLEMENTATION_PLAN.md).
+
+## Run locally
+
+Requirements: Node.js 20.9 or later and pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:3000`. Choose **Admin** or **Store** from the landing page. Use **Reset demo data** in Admin Settings to restore the sample dataset.
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm test:e2e
+```
 
 ## Documentation
 
