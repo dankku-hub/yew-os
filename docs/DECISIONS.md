@@ -10,8 +10,15 @@ Record important product and technical choices here. “Proposed” is not final
 - **Storage**: Dropbox remains primary for large originals; app may store Dropbox links and lightweight assets.
 - **Safety**: no production deployment or paid service activation without explicit owner approval.
 - **Prototype boundary**: Milestone 1 uses sample data persisted in browser `localStorage`; checkout validates fields but does not create an order or collect payment.
-- **Prototype UI**: English, responsive, grayscale, minimal system-font interface; Admin navigation is sidebar on desktop and bottom navigation on mobile.
-- **Demo reset**: Admin Settings restores seeded records and clears demo cart state.
+- **Prototype UI**: English, responsive, minimal dark grayscale system-font interface; Admin navigation is sidebar on desktop and bottom navigation on mobile.
+- **Demo persistence**: Admin/Store records and cart use browser `localStorage`; show photos use IndexedDB to store file blobs locally, limited to 10 JPG/PNG/WebP files of at most 10 MB each per show.
+- **Demo reset**: Admin Settings restores seeded records and clears demo cart state and locally stored show photos.
+- **Resource links**: Year Plan, Technical Rider, Stage Plot, and other reference materials are saved as labels and URLs; links may use Dropbox, Google Drive, or another provider.
+- **Show map fields**: Save the provided map URL and display the URL itself until a Maps integration can resolve a place name.
+- **Show statuses**: `To Be Confirmed`, `Confirmed`, `Completed`, and `Cancelled`; old `Pending` records migrate to `To Be Confirmed`.
+- **Show team and contacts**: Show assignments come from the editable Contact Database. Bank details are visible only in Admin views; real authorization must be enforced by authenticated server roles after backend integration.
+- **Contact and Show options**: City, position, and bank option lists are editable in Settings. Cities start with all 77 Thai provinces; banks start with Thai abbreviation defaults. Contact phone numbers are 10 digits and display as `000-000-0000`; account numbers are 10 digits and display as `000-0-00000-0`.
+- **Future integrations**: Google Calendar event creation on show save and Google Sheets finance automation are planned follow-up work. No external account connection or data transfer is part of this prototype milestone.
 
 ## Technical recommendations (pending implementation)
 - Next.js App Router + TypeScript.

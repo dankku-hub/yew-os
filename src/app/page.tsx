@@ -1,6 +1,15 @@
 import Link from "next/link";
+import { localPrototype } from "@/features/workspace/access";
 
 export default function Home() {
+  if (!localPrototype()) return <main className="store-wrap content">
+    <h1 className="page-title">YEW OS</h1>
+    <div className="toolbar-left">
+      <Link className="btn btn-primary" href="/login">Sign in to the workspace</Link>
+      <Link className="btn" href="/store">View YEW Store</Link>
+    </div>
+  </main>;
+
   return <main className="store-wrap" style={{ minHeight: "100vh", display: "grid", alignContent: "center" }}>
     <div className="eyebrow">YEW WORKSPACE · INTERACTIVE PREVIEW</div>
     <h1 style={{ fontSize: "clamp(40px,8vw,76px)", letterSpacing: "-.07em", lineHeight: 1, margin: "15px 0", maxWidth: 700 }}>One place for the work behind the music.</h1>

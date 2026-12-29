@@ -15,9 +15,14 @@ This is a logical proposal, not a migration. Columns, enums, delete behavior, pr
 - `task_comments`: author, body, timestamps.
 - `shows`: show details, start time with timezone-aware semantics, venue/location, organizer/contact, status, optional project.
 - `show_members`: many-to-many show/profile relation.
+- `contacts` (planned): team and external contacts with phone, editable role tags, and bank-account fields. Bank details require Admin-only server authorization and privacy handling before production use.
+- `show_team` (planned): join records linking shows to contacts instead of free-text team names.
+- `resources` (planned): named external references grouped by Year Plan, Technical Rider, Stage Plot, or another resource type.
 - `show_expenses`: category, amount in minor currency units, currency, note, finance visibility.
 - `show_documents`: label, URL/storage key, document type and metadata.
 - `activity_logs`: actor, entity type/id, action, safe structured change summary, timestamp.
+
+The current interactive prototype keeps contacts, resources, and show records in browser `localStorage`; this is not a production database schema or an access-control boundary.
 
 ## Catalog, orders, inventory
 - `products`: name, slug, description, category, publication state, image references, timestamps.

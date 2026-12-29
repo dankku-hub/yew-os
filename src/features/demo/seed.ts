@@ -1,5 +1,17 @@
 import type { DemoState } from "./model";
 
+const provinces = ["Amnat Charoen", "Ang Thong", "Bangkok", "Bueng Kan", "Buri Ram", "Chachoengsao", "Chai Nat", "Chaiyaphum", "Chanthaburi", "Chiang Mai", "Chiang Rai", "Chon Buri", "Chumphon", "Kalasin", "Kamphaeng Phet", "Kanchanaburi", "Khon Kaen", "Krabi", "Lampang", "Lamphun", "Loei", "Lop Buri", "Mae Hong Son", "Maha Sarakham", "Mukdahan", "Nakhon Nayok", "Nakhon Pathom", "Nakhon Phanom", "Nakhon Ratchasima", "Nakhon Sawan", "Nakhon Si Thammarat", "Nan", "Narathiwat", "Nong Bua Lamphu", "Nong Khai", "Nonthaburi", "Pathum Thani", "Pattani", "Phang Nga", "Phatthalung", "Phayao", "Phetchabun", "Phetchaburi", "Phichit", "Phitsanulok", "Phra Nakhon Si Ayutthaya", "Phrae", "Phuket", "Prachin Buri", "Prachuap Khiri Khan", "Ranong", "Ratchaburi", "Rayong", "Roi Et", "Sa Kaeo", "Sakon Nakhon", "Samut Prakan", "Samut Sakhon", "Samut Songkhram", "Sara Buri", "Satun", "Sing Buri", "Sisaket", "Songkhla", "Sukhothai", "Suphan Buri", "Surat Thani", "Surin", "Tak", "Trang", "Trat", "Ubon Ratchathani", "Udon Thani", "Uthai Thani", "Uttaradit", "Yala", "Yasothon"];
+const showTypes = [
+  { name: "Festival", color: "#8050a0" },
+  { name: "Live House", color: "#26628c" },
+  { name: "Event", color: "#975023" },
+  { name: "Bar", color: "#9c375d" },
+  { name: "Campus", color: "#23705f" },
+  { name: "Promote", color: "#666920" },
+];
+
+const banks = ["BBL", "KBANK", "KTB", "SCB", "BAY", "TTB", "GSB", "GHB", "BAAC", "IBANK", "EXIM", "TISCO", "KKP", "CIMBT", "UOBT", "LHBANK", "ICBCT", "TCRB", "SCBT"];
+
 export const seedState: DemoState = {
   projects: [
     { id: "p-album", name: "Second Nature — Album", description: "Final production, artwork and release preparation.", status: "In Progress", dueDate: "2027-01-20", members: ["Dan", "Pee", "Thiw", "Tsup"] },
@@ -17,10 +29,22 @@ export const seedState: DemoState = {
     { id: "t-done", title: "Share updated setlist", projectId: "p-live", status: "Done", priority: "Low", dueDate: "2026-12-04", assignee: "Dan", checklist: [], comments: [] },
   ],
   shows: [
-    { id: "s-cat", name: "Cat Expo Thailand", date: "2026-12-18", time: "19:30", venue: "Thunder Dome", city: "Nonthaburi", organizer: "Cat Expo", status: "Confirmed", fee: 80000, expenses: 12500, projectId: "p-live", members: ["Dan", "Pee", "Thiw", "Tsup"], documents: [{ label: "Technical rider", url: "https://dropbox.com/" }, { label: "Stage plot", url: "https://dropbox.com/" }] },
-    { id: "s-chang", name: "Chang Music Connection", date: "2026-12-28", time: "20:00", venue: "CentralWorld", city: "Bangkok", organizer: "Chang Music", status: "Confirmed", fee: 65000, expenses: 8000, projectId: "p-live", members: ["Dan", "Pee", "Thiw"], documents: [{ label: "Show folder", url: "https://dropbox.com/" }] },
-    { id: "s-bud", name: "Bud Live House", date: "2027-01-09", time: "18:00", venue: "Union Hall", city: "Bangkok", organizer: "Bud Live", status: "Pending", fee: 50000, expenses: 0, projectId: "p-live", members: ["Dan", "Pee", "Tsup"], documents: [] },
+    { id: "s-cat", showType: showTypes[0], name: "Cat Expo Thailand", date: "2026-12-18", time: "19:30", durationMinutes: null, setlist: [], soundCheckTime: "16:30", notes: "Main stage performance. Confirm stage plot with the organizer.", venueMapUrl: "https://maps.google.com/?q=Thunder+Dome", venueMapName: "https://maps.google.com/?q=Thunder+Dome", hotelMapUrl: "", hotelMapName: "", venue: "Thunder Dome", city: "Nonthaburi", organizer: "Cat Expo", status: "Confirmed", fee: 80000, expenses: 12500, projectId: "p-live", members: ["c-dan", "c-pee", "c-thiw", "c-tsup"], documents: [{ label: "Technical rider", url: "https://dropbox.com/" }, { label: "Stage plot", url: "https://dropbox.com/" }], photoIds: [] },
+    { id: "s-chang", showType: null, name: "Chang Music Connection", date: "2026-12-28", time: "20:00", durationMinutes: null, setlist: [], soundCheckTime: "", notes: "", venueMapUrl: "https://maps.google.com/?q=CentralWorld", venueMapName: "https://maps.google.com/?q=CentralWorld", hotelMapUrl: "", hotelMapName: "", venue: "CentralWorld", city: "Bangkok", organizer: "Chang Music", status: "Confirmed", fee: 65000, expenses: 8000, projectId: "p-live", members: ["c-dan", "c-pee", "c-thiw"], documents: [{ label: "Show folder", url: "https://dropbox.com/" }], photoIds: [] },
+    { id: "s-bud", showType: showTypes[1], name: "Bud Live House", date: "2027-01-09", time: "18:00", durationMinutes: null, setlist: [], soundCheckTime: "", notes: "", venueMapUrl: "https://maps.google.com/?q=Union+Hall", venueMapName: "https://maps.google.com/?q=Union+Hall", hotelMapUrl: "", hotelMapName: "", venue: "Union Hall", city: "Bangkok", organizer: "Bud Live", status: "To Be Confirmed", fee: 50000, expenses: 0, projectId: "p-live", members: ["c-dan", "c-pee", "c-tsup"], documents: [], photoIds: [] },
   ],
+  contacts: [
+    { id: "c-dan", name: "Dan N.", phone: "081-000-0001", roles: ["Band member", "Admin"], bankName: "BBL", accountName: "Dan N.", accountNumber: "000-0-00000-0" },
+    { id: "c-pee", name: "Pee", phone: "081-000-0002", roles: ["Band member"], bankName: "", accountName: "", accountNumber: "" },
+    { id: "c-thiw", name: "Thiw", phone: "081-000-0003", roles: ["Band member"], bankName: "", accountName: "", accountNumber: "" },
+    { id: "c-tsup", name: "Tsup", phone: "081-000-0004", roles: ["Band member"], bankName: "", accountName: "", accountNumber: "" },
+  ],
+  resources: [
+    { id: "r-year", section: "Year Plan", name: "YEW Annual Plan", url: "https://docs.google.com/", notes: "Sample link — replace with the band's current plan." },
+    { id: "r-rider", section: "Technical Rider", name: "YEW Technical Rider", url: "https://dropbox.com/", notes: "Sample external resource." },
+    { id: "r-stage", section: "Stage Plot", name: "YEW Stage Plot", url: "https://drive.google.com/", notes: "Sample external resource." },
+  ],
+  options: { cities: provinces, positions: ["Band member", "Admin", "Manager", "Booking agent", "Tour manager", "Sound engineer", "Lighting engineer", "Photographer", "Videographer", "Guitar tech"], banks, showTypes, showDurations: [30, 40, 45, 50, 55, 60], defaultShowTeam: ["c-dan"], songs: [] },
   products: [
     { id: "m-tee", slug: "second-nature-tee", name: "Second Nature Tee", description: "A heavyweight cotton tee made for everyday wear.", category: "Apparel", status: "Published", image: "◉", variants: [{ id: "v-tee-s", sku: "YEW-SN-TS-S", size: "S", color: "Black", price: 790, cost: 320, stock: 18 }, { id: "v-tee-m", sku: "YEW-SN-TS-M", size: "M", color: "Black", price: 790, cost: 320, stock: 24 }, { id: "v-tee-l", sku: "YEW-SN-TS-L", size: "L", color: "Black", price: 790, cost: 320, stock: 12 }] },
     { id: "m-tote", slug: "yew-everyday-tote", name: "YEW Everyday Tote", description: "A durable canvas tote for the things you carry.", category: "Accessories", status: "Published", image: "▱", variants: [{ id: "v-tote-one", sku: "YEW-ACC-TOTE", size: "One size", color: "Natural", price: 490, cost: 180, stock: 31 }] },

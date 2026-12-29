@@ -32,21 +32,41 @@ export type Task = {
   comments: string[];
 };
 
+export type ShowType = { name: string; color: string };
+export type Song = { id: string; name: string; seconds: number };
+export type SetlistEntry = { id: string; songId: string | null };
+
 export type Show = {
   id: string;
   name: string;
   date: string;
   time: string;
+  soundCheckTime: string;
+  showType: ShowType | null;
+  durationMinutes: number | null;
+  setlist: SetlistEntry[];
+  notes: string;
+  venueMapUrl: string;
+  venueMapName: string;
+  hotelMapUrl: string;
+  hotelMapName: string;
   venue: string;
   city: string;
   organizer: string;
-  status: "Confirmed" | "Pending" | "Completed";
+  status: "To Be Confirmed" | "Confirmed" | "Completed" | "Cancelled";
   fee: number;
   expenses: number;
+  ledger?: import("../workspace/show-finance").Ledger;
   projectId: string;
   members: string[];
   documents: { label: string; url: string }[];
+  photoIds: string[];
 };
+
+export type Contact = { id: string; name: string; phone: string; roles: string[]; bankName: string; accountName: string; accountNumber: string };
+export type Resource = { id: string; section: "Year Plan" | "Technical Rider" | "Stage Plot"; name: string; url: string; notes: string };
+export type ColorOptionGroup = "cities" | "positions" | "banks";
+export type WorkspaceOptions = { cities: string[]; positions: string[]; banks: string[]; showTypes: ShowType[]; showDurations: number[]; defaultShowTeam: string[]; songs: Song[]; optionColors?: Partial<Record<ColorOptionGroup, Record<string, string>>> };
 
 export type Variant = {
   id: string;
@@ -110,6 +130,9 @@ export type DemoState = {
   projects: Project[];
   tasks: Task[];
   shows: Show[];
+  contacts: Contact[];
+  resources: Resource[];
+  options: WorkspaceOptions;
   products: Product[];
   orders: Order[];
   movements: InventoryMovement[];
