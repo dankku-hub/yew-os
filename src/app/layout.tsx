@@ -5,8 +5,8 @@ import "./globals.css";
 import "./admin-design.css";
 
 export const metadata: Metadata = {
-  title: "YEW OS — Demo",
-  description: "A local interactive preview of YEW Admin and YEW Store.",
+  title: "YEW OS · Show",
+  description: "Show schedules, setlists and crew for YEW.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

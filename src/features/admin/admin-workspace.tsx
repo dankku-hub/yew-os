@@ -383,7 +383,7 @@ function ShowDetail({ show, notify }: { show: Show; notify: (message: string) =>
       edit={<div className="toolbar-left">
         <button className="btn btn-quiet admin-icon" type="button" aria-label="Edit show" title="Edit show" onClick={() => setEditing(true)}><Pencil size={17} aria-hidden /></button>
         <DeleteRecordAction kind="show" name={show.name}
-          message={connected ? "The show and its images will be removed. Linked tasks are kept. Calendar removal will be queued." : "The show and its images will be removed. Linked tasks are kept."}
+          message={connected ? "The show and its images will be removed. Calendar removal will be queued." : "The show and its images will be removed. Linked tasks are kept."}
           href="/admin/shows" remove={() => deleteShow(show)} />
       </div>}
       badges={<>
@@ -600,7 +600,7 @@ function Resources({ kind }: { kind: string }) {
 }
 
 function SettingsPage({ onReset, notify }: { onReset: () => Promise<void>; notify: (s: string) => void }) {
-  const { state: { options }, saveOptions } = useDemo();
+  const { state: { options }, saveOptions, connected } = useDemo();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [draftColors, setDraftColors] = useState<Record<string, string | undefined>>({});
   const groups = [["cities", "Cities", "City"], ["positions", "Positions", "Position"], ["banks", "Banks", "Bank"]] as const;
@@ -651,13 +651,13 @@ function SettingsPage({ onReset, notify }: { onReset: () => Promise<void>; notif
         </form>
       </SettingsDisclosure>)}
     </div>
-    <section className="card card-pad">
+    {!connected && <section className="card card-pad">
       <h2 className="card-title">Demo data</h2>
       <p className="page-subtitle">Your edits are stored in this browser only. Reset returns the workspace to its original sample data.</p>
       <button className="btn" style={{ marginTop: 16 }} onClick={() => {
         if (window.confirm("Reset all local demo changes?")) void onReset().then(() => notify("Demo data restored.")).catch(() => notify("Demo data reset, but saved show images could not be cleared."));
       }}><RotateCcw size={13} /> Reset demo data</button>
-    </section>
+    </section>}
   </div>} />;
 }
 

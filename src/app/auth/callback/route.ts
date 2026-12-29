@@ -15,5 +15,5 @@ export async function GET(request: Request) {
     await auth.auth.signOut({ scope: "local" });
     return NextResponse.redirect(new URL("/login?error=access", base));
   }
-  return NextResponse.redirect(new URL(role === "admin" ? "/admin" : "/team/shows", base));
+  return NextResponse.redirect(new URL(role === "admin" ? "/admin/shows" : "/team/shows", base));
 }
